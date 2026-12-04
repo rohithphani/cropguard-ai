@@ -15,7 +15,7 @@
       <span class="status-icon">{{ '✅' if prediction.is_healthy else '⚠️' }}</span>
       <div>
         <p class="status-label">{{ 'Plant is Healthy' if prediction.is_healthy else 'Disease Detected' }}</p>
-        <p class="status-crop">{{ prediction.crop }}</p>
+        <p class="status-crop">{{ prediction.crop }}{% if not prediction.is_healthy %} &mdash; {{ prediction.disease }}{% endif %}</p>
       </div>
       <div class="severity-badge severity-{{ advisory.severity | lower }}">
         Severity: {{ advisory.severity }}
